@@ -1,42 +1,33 @@
-# Alder
+# Alder CRM
 
-A client and deal pipeline workspace (mini-CRM) for small B2B sales teams. React 19, TypeScript, Tailwind CSS v4 and Supabase.
+Full-stack B2B client and deal pipeline workspace built with React, TypeScript, Tailwind CSS v4, and Supabase. Engineered with persistent PostgreSQL storage, Row-Level Security tenant isolation, and subscription plan gating.
 
-## Features
+**Live Demo:** https://alder-crm-demo.pages.dev *(includes 1-Click Demo Workspace)*
 
-- Email and password sign-in and sign-up, plus a one-click demo (`demo@aldercrm.dev`, created on first use)
-- Sample workspace seeded on first sign-in when an account has no companies and no deals (6 companies, 8 contacts, 9 deals, 14 activities)
-- Overview: active pipeline, weighted forecast, won revenue and win rate, all computed from the deal rows; pipeline by stage; deals closing soon; recent activity
-- Deals: board and table views, stage filters and search kept in the URL, drag and drop between stages, a stage dropdown on cards and rows for touch screens, CSV export of the visible deals
-- Deal drawer: edit every field, delete with confirmation, log notes, calls, emails and meetings. Every stage move writes a `stage_change` activity.
-- Companies and contacts: create, edit, delete and search. Companies show linked contacts, deal count, open pipeline and won value.
-- Settings: account details, reset sample data, sign out
+## Highlights
 
-## Setup
+- **Authentication & Tenant Isolation:** Email/password signup and login via Supabase Auth, 1-click demo access, automatic first-login seeding, and strict PostgreSQL Row-Level Security (`auth.uid() = user_id`).
+- **Executive Overview:** Real-time KPIs (Active Pipeline, Weighted Forecast, Won Revenue, Win Rate), clickable stage breakdown, closing-soon tracker, and activity feed calculated directly from live database rows.
+- **Deals Workspace:** Switchable drag-and-drop Kanban Board and Table views, stage filters, slide-over edit drawers with activity timelines, global Command Palette (`⌘K` / `Ctrl+K`), and CSV export.
+- **Companies & Contacts:** Full CRUD management persisted to Supabase with linked deal counts and pipeline totals.
+- **Billing & Plan Gating:** Dedicated `/billing` workspace backed by `workspace_plans` with Starter vs. Pro limits, live sidebar usage metering, and a sandbox upgrade flow ready for Stripe or Polar webhooks.
 
-1. `npm install`
-2. Create `.env.local`:
+## Tech Stack
 
-   ```
-   VITE_SUPABASE_URL=https://<project>.supabase.co
-   VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
-   ```
+- React + TypeScript (Vite)
+- Tailwind CSS v4
+- Supabase (Auth + PostgreSQL + RLS)
+- Lucide React
+- Deployed on Cloudflare Pages
 
-3. In the Supabase SQL editor, run [`supabase/grants.sql`](supabase/grants.sql). RLS policies (`auth.uid() = user_id`) only take effect once the `authenticated` role has table privileges. Without them, every query fails with `42501 permission denied`.
-4. `npm run dev`
+## Run Locally
 
-## Scripts
-
-- `npm run dev`: start the dev server
-- `npm run build`: type-check and build for production
-- `npm run lint`: run oxlint
-
-## Structure
-
+```bash
+git clone [https://github.com/saasforgelabs-cmyk/alder-crm-demo.git](https://github.com/saasforgelabs-cmyk/alder-crm-demo.git)
+cd alder-crm-demo
+npm install
+# Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env.local
+npm run dev
 ```
-src/
-  lib/         supabase client, auth, data store, seed, router, metrics, formatting
-  components/  app shell, deal drawer, toasts, UI primitives
-  pages/       auth, overview, deals, companies, contacts, settings
-supabase/      grants.sql
-```
+
+*Portfolio demo — sample workspaces, records, and sandbox billing shown.*
