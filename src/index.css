@@ -1,0 +1,196 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: custom (by request: Attio, Linear and Stripe light workspace)
+ * paper: #F7F8FA, cards #FFFFFF · accent: oklch(51% 0.2 262) · display: Inter · body: Inter · figures: Inter tabular-nums
+ * nav: collapsible sidebar with a top bar, search and one primary action · signature: the deal pipeline board with live stage totals · states: loading, empty, error, full
+ * axes: light/grotesk-sans/chromatic-cobalt · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the brief pins the Attio and Linear look; kept it and spent the identity on the board's stage totals, the drawer timeline and mono figures */
+/* Hallmark · dismissed 70 · every success toast in the deal drawer follows a resolved Supabase insert or update; the flagged string is a textarea placeholder */
+
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+
+  /* Surfaces: cool-gray shell, white elevated cards */
+  --color-paper: #F7F8FA;
+  --color-sidebar: #FBFBFD;
+  --color-surface: #FFFFFF;
+  --color-thead: #FAFAFB;
+  --color-column: rgb(242 244 247 / 0.6);
+  --color-canvas: #F4F6F9;
+  --color-dot: #D7DCE3;
+  --color-well: #F2F4F7;
+  --color-well-2: #EAECF0;
+  --color-rule: rgb(228 228 231 / 0.9);
+  --color-rule-strong: #D0D5DD;
+  --color-field: oklch(64.5% 0.012 265);
+
+  /* Ink */
+  --color-ink: oklch(14.5% 0.006 275);
+  --color-ink-2: oklch(36% 0.01 270);
+  --color-muted: oklch(51% 0.012 268);
+  --color-faint: oklch(62% 0.01 268);
+
+  /* Cobalt signal */
+  --color-accent: oklch(51% 0.2 262);
+  --color-accent-hover: oklch(45.5% 0.2 262);
+  --color-accent-ink: oklch(99% 0.003 262);
+  --color-accent-soft: oklch(96.3% 0.022 262);
+  --color-accent-line: oklch(82% 0.08 262);
+  --color-focus: oklch(55% 0.2 262);
+
+  /* State */
+  --color-error: oklch(51% 0.19 27);
+  --color-error-hover: oklch(46% 0.19 27);
+  --color-error-soft: oklch(96.5% 0.02 27);
+  --color-success: oklch(48% 0.12 152);
+  --color-success-soft: oklch(96% 0.035 152);
+  --color-overlay: rgb(16 24 40 / 0.22);
+
+  /* Pipeline stages: ink, soft fill, bar */
+  --color-stage-lead: oklch(44% 0.014 265);
+  --color-stage-lead-soft: oklch(95.6% 0.004 265);
+  --color-stage-lead-bar: oklch(78% 0.012 265);
+  --color-stage-qualified: oklch(44% 0.1 225);
+  --color-stage-qualified-soft: oklch(95.6% 0.022 225);
+  --color-stage-qualified-bar: oklch(72% 0.09 230);
+  --color-stage-proposal: oklch(47% 0.17 262);
+  --color-stage-proposal-soft: oklch(95.8% 0.025 262);
+  --color-stage-proposal-bar: oklch(60% 0.17 262);
+  --color-stage-negotiation: oklch(48% 0.11 65);
+  --color-stage-negotiation-soft: oklch(96% 0.04 80);
+  --color-stage-negotiation-bar: oklch(74% 0.13 72);
+  --color-stage-won: oklch(46% 0.11 152);
+  --color-stage-won-soft: oklch(95.8% 0.035 152);
+  --color-stage-won-bar: oklch(62% 0.13 152);
+  --color-stage-lost: oklch(49% 0.15 27);
+  --color-stage-lost-soft: oklch(96.3% 0.02 27);
+  --color-stage-lost-bar: oklch(72% 0.09 27);
+
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* keyboard shortcut badges only */
+
+  /* Depth */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-pill: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-raised: 0 1px 2px rgba(16, 24, 40, 0.05), 0 8px 20px -6px rgba(16, 24, 40, 0.1);
+  --shadow-overlay: 0 16px 40px oklch(20% 0.01 265 / 0.12), 0 0 0 1px oklch(30% 0.01 265 / 0.06);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  --animate-drawer-in: drawer-in var(--dur-long) var(--ease-out);
+  --animate-sheet-in: sheet-in var(--dur-long) var(--ease-out);
+  --animate-fade-in: fade-in var(--dur-short) var(--ease-out);
+  --animate-pop-in: pop-in var(--dur-short) var(--ease-out);
+  --animate-toast-in: toast-in var(--dur-short) var(--ease-out);
+
+  @keyframes drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes sheet-in {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: translateY(4px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    scrollbar-color: var(--color-rule-strong) var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss03";
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--color-accent);
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 20%, transparent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: -1px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+    letter-spacing: -0.011em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Figures: dollar values, percentages, dates and counts. Inter with tabular figures so columns align. */
+  .num {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+  }
+}
+
+@utility bg-dot-grid {
+  background-color: var(--color-canvas);
+  background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: -10px -10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion),
+  *:not(.keep-motion)::before,
+  *:not(.keep-motion)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
